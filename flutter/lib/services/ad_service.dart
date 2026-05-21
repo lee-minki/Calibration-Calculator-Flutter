@@ -24,8 +24,7 @@ class AdService {
   // https://developers.google.com/admob/android/test-ads#sample_ad_units
   static const String _testBannerAndroid =
       'ca-app-pub-3940256099942544/6300978111';
-  static const String _testBannerIos =
-      'ca-app-pub-3940256099942544/2934735716';
+  static const String _testBannerIos = 'ca-app-pub-3940256099942544/2934735716';
 
   static String get bannerAdUnitId {
     if (kDebugMode || kProfileMode) {

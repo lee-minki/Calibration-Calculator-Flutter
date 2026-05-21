@@ -14,11 +14,7 @@ Future<void> showAppAboutDialog(BuildContext context) async {
     context: context,
     applicationName: 'Calibration Calculator',
     applicationVersion: 'v${info.version} (build ${info.buildNumber})',
-    applicationIcon: const Icon(
-      Icons.bolt,
-      size: 36,
-      color: Color(0xFF00D4FF),
-    ),
+    applicationIcon: const Icon(Icons.bolt, size: 36, color: Color(0xFF00D4FF)),
     applicationLegalese: '© 2025 lee-minki',
     children: [
       const SizedBox(height: 12),
