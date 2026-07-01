@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'screens/home_screen.dart';
-import 'services/ad_service.dart';
+import 'services/pro_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  await AdService().initialize();
+  await ProService.instance.initialize();
   runApp(const CalibrationCalculatorApp());
 }
 

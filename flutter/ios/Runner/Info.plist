@@ -22,6 +22,12 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Capture as-found / as-left photos of instruments while recording a calibration.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Attach existing photos to a calibration record.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save exported calibration certificates and photos to your photo library.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'loop_calculator_screen.dart';
 import 'positioner_calculator_screen.dart';
-import '../services/ad_service.dart';
+import 'records_list_screen.dart';
+import 'sensor_tools_screen.dart';
 import '../widgets/about_dialog.dart';
+import '../widgets/pro_upgrade_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,12 +15,20 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
-  final AdService _adService = AdService();
 
   final List<Widget> _screens = [
     const LoopCalculatorScreen(),
     const PositionerCalculatorScreen(),
   ];
+
+  Future<void> _openSensorTools() async {
+    final ok = await requirePro(context);
+    if (!ok || !mounted) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SensorToolsScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,21 +43,27 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   // Title
-                  ShaderMask(
-                    shaderCallback: (bounds) => const LinearGradient(
-                      colors: [Color(0xFF00D4FF), Color(0xFF7C3AED)],
-                    ).createShader(bounds),
-                    child: const Text(
-                      '⚙️ Calibration Calculator',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                  Flexible(
+                    child: ShaderMask(
+                      shaderCallback: (bounds) => const LinearGradient(
+                        colors: [Color(0xFF00D4FF), Color(0xFF7C3AED)],
+                      ).createShader(bounds),
+                      child: const Text(
+                        '⚙️ Calibration Calculator',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   // Tab buttons + info
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
                         decoration: BoxDecoration(
@@ -63,6 +78,35 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildTabButton('Positioner', 1),
                           ],
                         ),
+                      ),
+                      IconButton(
+                        icon: const Icon(
+                          Icons.sensors,
+                          size: 18,
+                          color: Color(0xFF7C3AED),
+                        ),
+                        tooltip: 'Sensor Tools (Pro)',
+                        onPressed: _openSensorTools,
+                        constraints: const BoxConstraints(),
+                        padding: const EdgeInsets.only(left: 8),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      IconButton(
+                        icon: const Icon(
+                          Icons.assignment_outlined,
+                          size: 18,
+                          color: Color(0xFF00D4FF),
+                        ),
+                        tooltip: 'Calibration Records',
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const RecordsListScreen(),
+                          ),
+                        ),
+                        constraints: const BoxConstraints(),
+                        padding: const EdgeInsets.only(left: 8),
+                        visualDensity: VisualDensity.compact,
                       ),
                       IconButton(
                         icon: const Icon(
@@ -85,14 +129,6 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: IndexedStack(index: _currentIndex, children: _screens),
             ),
-            // Banner Ad at bottom
-            if (_adService.isAdLoaded && _adService.bannerAd != null)
-              Container(
-                alignment: Alignment.center,
-                width: _adService.bannerAd!.size.width.toDouble(),
-                height: _adService.bannerAd!.size.height.toDouble(),
-                child: AdWidget(ad: _adService.bannerAd!),
-              ),
           ],
         ),
       ),

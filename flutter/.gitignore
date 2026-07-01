@@ -45,3 +45,13 @@ app.*.map.json
 /android/app/release
 *.aab
 *.apk
+
+# iOS signing & App Store Connect secrets — never commit
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+ios/build-signing/
+ios/fastlane/report.xml
+ios/fastlane/README.md
+ios/fastlane/*.log

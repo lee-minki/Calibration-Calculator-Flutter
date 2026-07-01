@@ -1,0 +1,60 @@
+default_platform(:ios)
+
+APP_ID  = "com.leeminki.calibrationCalculator"
+TEAM_ID = "H825VTJ47P"
+KEY_ID  = "AY888VC46U"
+ISSUER  = "11c9a707-9845-49fe-980b-98cf099fd2e0"
+KEY_PATH = "/Users/mk/Desktop/개발/AuthKey_AY888VC46U.p8"
+
+platform :ios do
+  desc "Build a signed App Store .ipa and upload to TestFlight (API-key, no device needed)"
+  lane :upload do
+    api_key = app_store_connect_api_key(
+      key_id: KEY_ID,
+      issuer_id: ISSUER,
+      key_filepath: KEY_PATH,
+    )
+
+    # Distribution certificate (development:false default) + App Store profile,
+    # created via the API — no registered device required.
+    cert(api_key: api_key, output_path: "./build-signing")
+    sigh(
+      api_key: api_key,
+      app_identifier: APP_ID,
+      adhoc: false,
+      output_path: "./build-signing",
+    )
+    profile_name = lane_context[SharedValues::SIGH_NAME]
+
+    # Force the Runner target to manual distribution signing with that profile
+    # so the archive never tries to make a development profile.
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: "Runner.xcodeproj",
+      team_id: TEAM_ID,
+      code_sign_identity: "Apple Distribution",
+      profile_name: profile_name,
+      bundle_identifier: APP_ID,
+      targets: ["Runner"],
+    )
+
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "Runner",
+      configuration: "Release",
+      export_method: "app-store",
+      output_directory: "../build/ios-ipa",
+      output_name: "CalibrationCalculator.ipa",
+      export_options: {
+        signingStyle: "manual",
+        teamID: TEAM_ID,
+        provisioningProfiles: { APP_ID => profile_name },
+      },
+    )
+
+    upload_to_testflight(
+      api_key: api_key,
+      skip_waiting_for_build_processing: true,
+    )
+  end
+end

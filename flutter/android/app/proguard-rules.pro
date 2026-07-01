@@ -7,11 +7,6 @@
 -keep class io.flutter.plugins.**  { *; }
 -dontwarn io.flutter.embedding.**
 
-# Google Mobile Ads
--keep class com.google.android.gms.ads.** { *; }
--keep class com.google.ads.** { *; }
--dontwarn com.google.android.gms.ads.**
-
 # AndroidX & Play services general
 -keep class androidx.** { *; }
 -dontwarn androidx.**

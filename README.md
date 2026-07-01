@@ -8,8 +8,15 @@ Professional instrumentation calibration tools for field engineers and technicia
 
 Calibration Calculator provides essential calculation tools for process control instrumentation:
 
+**Free**
 - **Loop Calculator**: Convert values between input/output ranges (4-20mA signal scaling)
 - **Positioner Calculator**: Calculate DCS (Distributed Control System) settings for valve positioner calibration
+
+**Pro** (one-time in-app purchase, Flutter app)
+- **Calibration Records**: per-instrument tag/description/photos, As-Found / As-Left, with before/after capture
+- **5-point calibration** with tolerance pass/fail (error % of span)
+- **PDF certificate & CSV export** — print-ready, shareable
+- **Sensor Tools**: RTD (Pt100/Pt1000, IEC 60751) and thermocouple (Type K/J, NIST ITS-90) conversion + hysteresis
 
 ## 📱 Choose Your Version
 
@@ -17,17 +24,16 @@ This monorepo contains two implementations of the Calibration Calculator:
 
 ### 🚀 [Flutter Version](./flutter) - Recommended for Mobile
 
-**Native mobile app** built with Flutter for Android devices.
+**Native mobile app** built with Flutter for **Android and iOS**.
 
 **Features**:
-- Native performance and offline capability
+- Native performance and full offline capability (no backend, no ads)
 - Dark theme optimized for field conditions
 - Custom numeric keypad with haptic feedback
-- AdMob integration
+- **Pro**: Calibration Records, 5-point pass/fail, PDF/CSV export, RTD/thermocouple tools (one-time IAP)
 - Portrait-only orientation lock
-- Optimized for Galaxy S24/S25
 
-**Latest Release**: v1.0.2
+**Latest Release**: v1.0.3 (Android) · iOS first submission in progress — see [`flutter/docs/STORE_SETUP.md`](./flutter/docs/STORE_SETUP.md)
 
 **Installation**:
 - Download from [GitHub Releases](https://github.com/lee-minki/Calibration-Calculator-Flutter/releases)
@@ -63,15 +69,15 @@ This monorepo contains two implementations of the Calibration Calculator:
 
 | Feature | Flutter | PWA/TWA |
 |---------|---------|---------|
-| **Platform** | Android (native) | Any browser |
-| **Installation** | APK/AAB download | Browser or install as PWA |
+| **Platform** | Android + iOS (native) | Any browser |
+| **Installation** | APK/AAB / App Store | Browser or install as PWA |
 | **Performance** | Native (faster) | Web-based |
 | **Offline Mode** | ✅ Full | ✅ Service Worker |
-| **App Size** | ~40MB | <100KB |
-| **Updates** | Manual download | Automatic |
+| **Updates** | Store / download | Automatic |
 | **Haptic Feedback** | ✅ | Limited |
-| **AdMob Ads** | ✅ | ❌ |
-| **Best For** | Daily field use | Quick access, cross-platform |
+| **Ads** | ❌ (removed) | ❌ |
+| **Pro features** | ✅ Records, PDF/CSV, sensor tools (IAP) | ❌ |
+| **Best For** | Daily field use + records | Quick access, cross-platform |
 
 ## 🛠️ Core Calculations
 
@@ -208,6 +214,9 @@ Both versions share a consistent design language:
 ## 📋 Version History
 
 ### Flutter
+- **Pro + iOS** (in progress): removed AdMob; added one-time Pro IAP —
+  Calibration Records (photos, As-Found/As-Left), 5-point pass/fail,
+  PDF/CSV export, RTD & thermocouple tools; first iOS App Store submission
 - **v1.0.2** (2024-12-19): Compact layout for Galaxy S24/S25
 - **v1.0.1**: AdMob integration
 - **v1.0.0**: Initial release
